@@ -207,13 +207,19 @@
   }
 
   /* ---------- Data ---------- */
+  // data/data.js embeds the same JSON so the site also works when index.html is opened by double-click
+  const EMBEDDED = window.PORTFOLIO_DATA || {};
+  const embeddedFor = (url) => EMBEDDED[url.replace(/^.*\//, "").replace(/\.json$/, "")];
+
   async function loadJSON(url) {
+    if (location.protocol === "file:" && embeddedFor(url)) return embeddedFor(url);
     try {
       const res = await fetch(url, { cache: "no-cache" });
       if (!res.ok) throw new Error(res.status);
       return await res.json();
     } catch (err) {
-      console.warn(`[portfolio] Could not load ${url}. If you opened index.html directly, run: python scripts/build_showcase.py serve`, err);
+      if (embeddedFor(url)) return embeddedFor(url);
+      console.warn(`[portfolio] Could not load ${url}`, err);
       return [];
     }
   }
@@ -575,10 +581,8 @@
   /* ---------- Site config (data/site.json) ---------- */
   let site = {};
   async function applySiteConfig() {
-    try {
-      const res = await fetch("data/site.json", { cache: "no-cache" });
-      if (res.ok) site = await res.json();
-    } catch { /* keep defaults from the HTML */ }
+    const loaded = await loadJSON("data/site.json");
+    if (loaded && !Array.isArray(loaded)) site = loaded;
 
     if (site.name) document.title = `${site.name} — ${site.role || "Video Editor"}`;
     $$("[data-site]").forEach((el) => {

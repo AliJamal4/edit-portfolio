@@ -41,7 +41,6 @@ A cinematic, animated portfolio for video editors and motion designers, with a b
 │   ├── css/style.css          # All styling
 │   ├── js/main.js             # Core: scroll, gallery, templates, modal, deep links
 │   ├── js/fx.js               # Slider, grading, command palette, text effects
-│   ├── js/hero-gl.js          # WebGL shader background
 │   └── img/                   # Favicon + social share image
 ├── data/
 │   ├── site.json              # ← YOUR name, email, socials, showreel
@@ -108,7 +107,7 @@ python scripts/build_showcase.py validate
 python scripts/build_showcase.py serve
 ```
 
-> ⚠️ Open the site with `serve`, not by double-clicking `index.html`. Browsers block loading the JSON files from `file://`.
+> 💡 You can double-click `index.html` to preview it: `data/data.js` holds an embedded copy of the JSON. It's rewritten whenever you run `add`, `build` or `validate`, so run `python scripts/build_showcase.py validate` after editing the JSON by hand.
 
 You can also edit `data/templates.json` and `data/projects.json` by hand. Any `thumbnail` / `preview` value can be a URL (YouTube thumbnails, Cloudinary, Bunny CDN and so on) or a local path.
 
@@ -163,7 +162,7 @@ All colors live at the top of `assets/css/style.css`:
 --accent-2: #ffb800;  /* timecode amber */
 ```
 
-The shader colors are in `assets/js/hero-gl.js` (`red`, `amber`, `blue`).
+The shader colors are in the inline `<script type="module">` at the bottom of `index.html` (`red`, `amber`, `blue`).
 
 ## License
 

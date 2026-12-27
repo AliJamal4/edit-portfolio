@@ -13,13 +13,16 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
-  document.addEventListener("portfolio:ready", (e) => {
-    const P = e.detail;
+  let started = false;
+  function start(P) {
+    if (started || !P) return;
+    started = true;
     const animate = P.hasGSAP && !P.reduceMotion;
     const safe = (fn) => { try { fn(P, animate); } catch (err) { console.error("[fx]", fn.name, err); } };
     [initSplitTitles, initScramble, initRotator, initScrubber, initVelocity, initAbout,
      initGrading, initStackingCards, initSlider, initCommandPalette].forEach(safe);
-  });
+  }
+  document.addEventListener("portfolio:ready", (e) => start(e.detail));
 
   /* ---------------------------------------------------------------- utils */
   /** Wrap every character of an element in spans, keeping child elements (e.g. <em>). */
@@ -581,4 +584,8 @@
       else if (e.key === "Escape") close();
     });
   }
+
+  // main.js may already be ready (data embedded in data/data.js loads instantly), so don't miss the event.
+  // Called last so every class/const above is initialised first.
+  start(window.Portfolio);
 })();
