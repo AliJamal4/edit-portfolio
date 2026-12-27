@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Name — Video Editor & Motion Designer</title>
+  <meta name="description" content="Video editor and motion designer. Cinematic edits, color grading, motion graphics and ready-to-use video templates." />
+  <meta name="theme-color" content="#0a0a0b" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Your Name — Video Editor" />
+  <meta property="og:description" content="Cinematic edits, color grading, motion graphics and video templates." />
+  <meta property="og:image" content="assets/img/og-cover.svg" />
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+
+<body class="is-loading">
+  <!-- ===== Preloader: timecode counter ===== -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__rec"><span class="dot"></span> REC</div>
+    <div class="preloader__tc" id="tc">00:00:00:00</div>
+    <div class="preloader__bar"><span></span></div>
+    <div class="preloader__meta">
+      <span>4K · 23.976 FPS</span><span>RENDERING PORTFOLIO</span>
+    </div>
+  </div>
+
+  <!-- Custom cursor -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+
+  <!-- Film grain overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Scroll progress: a timeline scrubber -->
+  <div class="scrubber" aria-hidden="true"><span class="scrubber__fill"></span><span class="scrubber__head"></span></div>
+
+  <!-- ===== Header ===== -->
+  <header class="nav">
+    <a href="#top" class="nav__logo" data-magnetic>
+      <span class="nav__logo-mark">◉</span> <span data-site="brand"><span class="logo-arabic">ع</span> | ALI</span>
+
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#about" data-scramble>About</a>
+      <a href="#work" data-scramble>Work</a>
+      <a href="#grading" data-scramble>Grading</a>
+      <a href="#templates" data-scramble>Templates</a>
+      <a href="#services" data-scramble>Services</a>
+      <a href="#contact" data-scramble>Contact</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="nav__cmdk" id="cmdk-open" aria-label="Open command menu" data-magnetic><kbd>Ctrl</kbd><kbd>K</kbd></button>
+      <a href="#contact" class="btn btn--small" data-magnetic>Hire me</a>
+    </div>
+    <button class="nav__burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <div class="mobile-menu" aria-hidden="true">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#grading">Grading</a>
+    <a href="#templates">Templates</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <main id="top">
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <canvas id="hero-gl" aria-hidden="true"></canvas>
+
+      <div class="hero__frame" aria-hidden="true">
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+        <div class="hero__hud hud-tl"><span class="dot"></span> REC · <span id="hud-tc">00:00:00:00</span></div>
+        <div class="hero__hud hud-tr">ISO 800 · f/1.8 · 1/48</div>
+        <div class="hero__hud hud-bl">CAM A · S-LOG3</div>
+        <div class="hero__hud hud-br">3840 × 2160</div>
+      </div>
+
+      <div class="hero__content">
+        <p class="eyebrow"><span class="pill">Available for freelance — 2027</span></p>
+        <h1 class="hero__title">
+          <span class="line"><span class="split">I cut</span></span>
+          <span class="line"><span class="split outline"><span class="rotator" id="rotator" data-words="stories,brands,moments,hype,reels">stories</span></span></span>
+          <span class="line"><span class="split">that <em class="accent">move.</em></span></span>
+        </h1>
+        <p class="hero__sub">Video editor & motion designer crafting cinematic edits, color grades and scroll-stopping content for brands, creators and filmmakers.</p>
+        <div class="hero__cta">
+          <a href="#work" class="btn" data-magnetic>▶ Watch showreel</a>
+          <a href="#templates" class="btn btn--ghost" data-magnetic>Browse templates</a>
+        </div>
+      </div>
+
+      <!-- Animated NLE timeline -->
+      <div class="timeline" aria-hidden="true">
+        <div class="timeline__ruler" id="ruler"></div>
+        <div class="timeline__tracks">
+          <div class="track"><span class="track__label">V3</span>
+            <div class="clip c-title" style="--s:8%;--w:14%">TITLE</div>
+            <div class="clip c-title" style="--s:62%;--w:12%">LOWER 3RD</div>
+          </div>
+          <div class="track"><span class="track__label">V2</span>
+            <div class="clip c-fx" style="--s:20%;--w:18%">FX · GLOW</div>
+            <div class="clip c-fx" style="--s:70%;--w:20%">TRANSITION</div>
+          </div>
+          <div class="track"><span class="track__label">V1</span>
+            <div class="clip c-video" style="--s:0%;--w:24%">A001_C004</div>
+            <div class="clip c-video" style="--s:25%;--w:20%">B-ROLL_12</div>
+            <div class="clip c-video" style="--s:46%;--w:28%">A002_C011</div>
+            <div class="clip c-video" style="--s:75%;--w:25%">DRONE_03</div>
+          </div>
+          <div class="track track--audio"><span class="track__label">A1</span>
+            <div class="clip c-audio" style="--s:0%;--w:100%"><canvas class="wave"></canvas></div>
+          </div>
+        </div>
+        <div class="timeline__playhead"><span></span></div>
+      </div>
+
+      <a href="#work" class="scroll-hint" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- ===== Software marquee ===== -->
+    <section class="marquee" aria-label="Tools I use">
+      <div class="marquee__track">
+        <span>Premiere Pro</span><i>✦</i><span>After Effects</span><i>✦</i><span>DaVinci Resolve</span><i>✦</i>
+        <span>Final Cut Pro</span><i>✦</i><span>Cinema 4D</span><i>✦</i><span>Blender</span><i>✦</i>
+        <span>CapCut</span><i>✦</i><span>Runway AI</span><i>✦</i><span>Topaz Video AI</span><i>✦</i>
+      </div>
+    </section>
+
+    <!-- ===== Featured slider ===== -->
+    <section class="feature" id="featured" aria-roledescription="carousel" aria-label="Featured projects">
+      <div class="feature__stage" id="feature-stage" data-cursor="DRAG"><!-- slides from data/projects.json --></div>
+      <span class="feature__wipe" aria-hidden="true"></span>
+      <div class="feature__ui">
+        <div class="feature__top">
+          <p class="eyebrow">00 — Featured</p>
+          <div class="feature__count" aria-live="polite">
+            <span class="feature__num"><span id="feature-num">01</span></span><span class="feature__sep">/</span><span id="feature-total">00</span>
+          </div>
+        </div>
+        <div class="feature__text">
+          <p class="feature__cat" id="feature-cat"></p>
+          <h2 class="feature__title" id="feature-title"></h2>
+          <p class="feature__client" id="feature-client"></p>
+          <button class="btn" id="feature-open" data-magnetic>▶ Play project</button>
+        </div>
+        <div class="feature__bottom">
+          <div class="feature__bars" id="feature-bars" role="tablist"></div>
+          <div class="feature__nav">
+            <button class="feature__arrow" id="feature-prev" aria-label="Previous project" data-magnetic>←</button>
+            <button class="feature__arrow" id="feature-next" aria-label="Next project" data-magnetic>→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Showreel ===== -->
+    <section class="reel" id="reel">
+      <div class="reel__wrap">
+        <video class="reel__video" id="reel-video" muted loop playsinline preload="metadata"
+               poster="media/showreel/showreel.jpg">
+          <source src="media/showreel/showreel.mp4" type="video/mp4" />
+        </video>
+        <div class="reel__overlay">
+          <span class="reel__label">SHOWREEL · 2026</span>
+          <button class="reel__play" id="reel-sound" data-cursor="SOUND" aria-label="Toggle sound">🔇</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Stats ===== -->
+    <section class="stats">
+      <div class="stat"><b data-count="350">0</b><span>+ Projects delivered</span></div>
+      <div class="stat"><b data-count="120">0</b><span>M+ Views generated</span></div>
+      <div class="stat"><b data-count="80">0</b><span>+ Happy clients</span></div>
+      <div class="stat"><b data-count="2">0</b><span>Years editing</span></div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section class="about" id="about">
+      <div class="about__grid">
+        <figure class="about__portrait">
+          <div class="viewfinder">
+            <img id="about-photo" alt="Portrait" hidden />
+            <span class="viewfinder__initials" id="about-initials">YN</span>
+            <span class="vf-c tl"></span><span class="vf-c tr"></span><span class="vf-c bl"></span><span class="vf-c br"></span>
+            <span class="viewfinder__focus"></span>
+            <span class="viewfinder__meta"><span class="dot"></span> FOCUS LOCK · 50mm</span>
+          </div>
+          <figcaption><span data-site="name">Your Name</span> · <span data-site="location">Remote / Worldwide</span></figcaption>
+        </figure>
+        <div class="about__body">
+          <p class="eyebrow">01 — About</p>
+          <p class="about__statement" id="about-statement">I'm a video editor who thinks in rhythm. Every cut, color and frame is chosen to make people feel something, then keep watching.</p>
+          <div class="meters" id="meters">
+            <div class="meter" style="--v:.95"><span>Editing & pacing</span><i></i></div>
+            <div class="meter" style="--v:.9"><span>Color grading</span><i></i></div>
+            <div class="meter" style="--v:.82"><span>Motion graphics</span><i></i></div>
+            <div class="meter" style="--v:.78"><span>Sound design</span><i></i></div>
+            <div class="meter" style="--v:.7"><span>3D & VFX</span><i></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Selected Work (horizontal scroll) ===== -->
+    <section class="work" id="work">
+      <div class="section-head">
+        <p class="eyebrow">02 — Selected work</p>
+        <h2 class="section-title">Recent <em>cuts</em></h2>
+      </div>
+      <div class="work__pin">
+        <div class="work__track" id="work-track"><!-- rendered from data/projects.json --></div>
+      </div>
+    </section>
+
+    <!-- ===== Before / After grading ===== -->
+    <section class="grade" id="grading">
+      <div class="section-head">
+        <p class="eyebrow">03 — Color grading</p>
+        <h2 class="section-title">Before / <em>after</em></h2>
+        <p class="section-sub">Drag across the frame to compare flat log footage with the final grade, then try a different look.</p>
+      </div>
+      <div class="grade__wrap">
+        <div class="grade__compare" id="compare" style="--pos:50%">
+          <img class="grade__img grade__before" id="grade-before" alt="Ungraded log footage" />
+          <div class="grade__after" id="grade-after-wrap">
+            <img class="grade__img" id="grade-after" alt="Color graded footage" />
+            <span class="grade__tint"></span>
+          </div>
+          <div class="grade__handle" aria-hidden="true"><span>⟷</span></div>
+          <span class="grade__label grade__label--l">LOG · S-LOG3</span>
+          <span class="grade__label grade__label--r" id="grade-look-label">GRADED</span>
+          <input class="grade__range" id="grade-range" type="range" min="0" max="100" value="50" step="0.1" aria-label="Before and after comparison position" />
+        </div>
+        <div class="grade__looks" id="grade-looks" role="radiogroup" aria-label="Color look">
+          <button role="radio" data-look="teal" aria-checked="true">Teal & Orange</button>
+          <button role="radio" data-look="bleach" aria-checked="false">Bleach Bypass</button>
+          <button role="radio" data-look="film" aria-checked="false">Warm Film</button>
+          <button role="radio" data-look="noir" aria-checked="false">Noir</button>
+          <button role="radio" data-look="cyber" aria-checked="false">Cyberpunk</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Templates showcase ===== -->
+    <section class="templates" id="templates">
+      <div class="section-head">
+        <p class="eyebrow">04 — Template store</p>
+        <h2 class="section-title">Video <em>templates</em></h2>
+        <p class="section-sub">Drag-and-drop project files for Premiere Pro, After Effects, DaVinci Resolve & CapCut. Hover to preview, click for details.</p>
+      </div>
+
+      <div class="tpl-toolbar">
+        <div class="tpl-filters" id="tpl-filters" role="tablist"><!-- generated --></div>
+        <label class="tpl-search">
+          <span class="sr-only">Search templates</span>
+          <input type="search" id="tpl-search" placeholder="Search templates…" autocomplete="off" />
+        </label>
+      </div>
+
+      <div class="tpl-grid" id="tpl-grid"><!-- rendered from data/templates.json --></div>
+      <p class="tpl-empty" id="tpl-empty" hidden>No templates match that search.</p>
+    </section>
+
+    <!-- ===== Services ===== -->
+    <section class="services" id="services">
+      <div class="section-head">
+        <p class="eyebrow">05 — Services</p>
+        <h2 class="section-title">What I <em>do</em></h2>
+      </div>
+      <div class="services__list">
+        <article class="service" style="--i:0">
+          <span class="service__num">01</span>
+          <h3>Editing & Storytelling</h3>
+          <p>Commercials, documentaries, music videos and YouTube long-form, paced to hold attention from frame one.</p>
+          <ul><li>Narrative structure</li><li>Multicam</li><li>Sound design</li></ul>
+        </article>
+        <article class="service" style="--i:1">
+          <span class="service__num">02</span>
+          <h3>Color Grading</h3>
+          <p>A look that fits the story, graded in DaVinci Resolve with ACES workflows and custom LUTs.</p>
+          <ul><li>Log / RAW grading</li><li>Skin-tone matching</li><li>Custom LUTs</li></ul>
+        </article>
+        <article class="service" style="--i:2">
+          <span class="service__num">03</span>
+          <h3>Motion Graphics</h3>
+          <p>Kinetic typography, logo reveals, explainers and 3D elements built in After Effects and Blender.</p>
+          <ul><li>Titles & lower thirds</li><li>3D tracking</li><li>Logo animation</li></ul>
+        </article>
+        <article class="service" style="--i:3">
+          <span class="service__num">04</span>
+          <h3>Short-form & Social</h3>
+          <p>Reels, TikToks and Shorts with captions, hooks and retention-focused pacing.</p>
+          <ul><li>9:16 repurposing</li><li>Auto-captions</li><li>Trend edits</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Process ===== -->
+    <section class="process" id="process">
+      <div class="section-head">
+        <p class="eyebrow">06 — Workflow</p>
+        <h2 class="section-title">From footage to <em>final</em></h2>
+      </div>
+      <ol class="process__steps">
+        <li><span class="tc">00:00</span><h3>Brief</h3><p>We lock goals, references, audience and deliverables.</p></li>
+        <li><span class="tc">00:24</span><h3>Assembly</h3><p>Footage sync, selects and a rough story cut.</p></li>
+        <li><span class="tc">01:12</span><h3>Fine cut</h3><p>Pacing, sound design, music and motion graphics.</p></li>
+        <li><span class="tc">02:48</span><h3>Grade & mix</h3><p>Color grading, audio mix and finishing touches.</p></li>
+        <li><span class="tc">03:30</span><h3>Delivery</h3><p>Masters and social cut-downs, exported for every platform.</p></li>
+      </ol>
+    </section>
+
+    <!-- ===== Testimonials ===== -->
+    <section class="testimonials">
+      <div class="section-head">
+        <p class="eyebrow">07 — Kind words</p>
+        <h2 class="section-title">Client <em>feedback</em></h2>
+      </div>
+      <div class="quotes" id="quotes">
+        <blockquote class="quote is-active">
+          <p>“Turned 6 hours of raw footage into a 90-second ad that doubled our conversion rate. Fast, sharp and easy to work with.”</p>
+          <cite>— Marketing Lead, D2C Brand</cite>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“The color grade alone changed how our film felt. Festival audiences noticed.”</p>
+          <cite>— Director, Indie Short Film</cite>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“Our YouTube retention went from 38% to 61% after switching to these edits.”</p>
+          <cite>— Creator, 1.2M subscribers</cite>
+        </blockquote>
+      </div>
+      <div class="quotes__dots" id="quote-dots"></div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="contact" id="contact">
+      <div class="contact__inner">
+        <p class="eyebrow">08 — Let's work</p>
+        <h2 class="contact__title">Got footage?<br /><em class="accent">Let's make it cinematic.</em></h2>
+
+        <!-- Replace YOUR_FORM_ID with your free Formspree ID (https://formspree.io) -->
+        <form class="contact__form" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <div class="field"><input name="name" id="f-name" required placeholder=" " /><label for="f-name">Your name</label></div>
+          <div class="field"><input name="email" id="f-email" type="email" required placeholder=" " /><label for="f-email">Email</label></div>
+          <div class="field field--full">
+            <select name="project" id="f-type" required>
+              <option value="" disabled selected>Project type</option>
+              <option>Commercial / Brand film</option>
+              <option>YouTube / Long-form</option>
+              <option>Reels / Shorts</option>
+              <option>Music video</option>
+              <option>Color grading only</option>
+              <option>Custom template</option>
+            </select>
+          </div>
+          <div class="field field--full"><textarea name="message" id="f-msg" rows="4" required placeholder=" "></textarea><label for="f-msg">Tell me about your project</label></div>
+          <button class="btn" type="submit" data-magnetic>Send message →</button>
+          <p class="form-status" id="form-status" role="status"></p>
+        </form>
+
+        <div class="socials" id="socials">
+          <a href="https://youtube.com/" target="_blank" rel="noopener" data-magnetic>YouTube</a>
+          <a href="https://instagram.com/" target="_blank" rel="noopener" data-magnetic>Instagram</a>
+          <a href="https://vimeo.com/" target="_blank" rel="noopener" data-magnetic>Vimeo</a>
+          <a href="https://behance.net/" target="_blank" rel="noopener" data-magnetic>Behance</a>
+          <a href="https://github.com/" target="_blank" rel="noopener" data-magnetic>GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> <span data-site="name">Your Name</span>. Cut, graded & coded by hand.</span>
+    <span class="footer__tc" id="footer-tc">TC 00:00:00:00</span>
+    <a href="#top" data-magnetic>Back to top ↑</a>
+  </footer>
+
+  <!-- ===== Video modal ===== -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel">
+      <button class="modal__close" data-close aria-label="Close">✕</button>
+      <div class="modal__media"><video id="modal-video" controls playsinline></video></div>
+      <div class="modal__info">
+        <p class="eyebrow" id="modal-cat"></p>
+        <h3 id="modal-title"></h3>
+        <p id="modal-desc"></p>
+        <ul class="modal__specs" id="modal-specs"></ul>
+        <div class="modal__actions" id="modal-actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Command palette (Ctrl/⌘ + K) ===== -->
+  <div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Command menu" hidden>
+    <div class="cmdk__backdrop" data-cmdk-close></div>
+    <div class="cmdk__panel">
+      <div class="cmdk__search">
+        <span aria-hidden="true">⌕</span>
+        <input id="cmdk-input" type="text" placeholder="Jump to a section, project or template…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cmdk-list" />
+        <kbd>esc</kbd>
+      </div>
+      <ul class="cmdk__list" id="cmdk-list" role="listbox"></ul>
+      <div class="cmdk__foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+    </div>
+  </div>
+
+  <noscript><p class="noscript">This portfolio needs JavaScript for its animations and video gallery.</p></noscript>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/fx.js" defer></script>
+  <script type="module" src="assets/js/hero-gl.js"></script>
+</body>
+</html>

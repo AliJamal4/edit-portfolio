@@ -1,0 +1,41 @@
+{
+  "name": "Your Name",
+  "brand": "YOURNAME",
+  "role": "Video Editor & Motion Designer",
+  "email": "you@example.com",
+  "availability": "Available for freelance work",
+  "formspreeId": "",
+  "showreel": {
+    "video": "media/showreel/showreel.mp4",
+    "poster": "media/showreel/showreel.jpg"
+  },
+  "socials": [
+    {
+      "label": "YouTube",
+      "url": "https://youtube.com/"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://instagram.com/"
+    },
+    {
+      "label": "TikTok",
+      "url": "https://tiktok.com/"
+    },
+    {
+      "label": "Behance",
+      "url": "https://behance.net/"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/"
+    }
+  ],
+  "location": "Remote / Worldwide",
+  "portrait": "",
+  "grading": {
+    "image": "media/demo/grading-sunset.jpg",
+    "before": "",
+    "after": ""
+  }
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "cinematic-travel-film",
+    "title": "Cinematic Travel Film",
+    "category": "Cinematic",
+    "client": "Spec / Template",
+    "role": "Edit · Color · Motion · Sound",
+    "year": "2026",
+    "duration": "0:24",
+    "tools": [
+      "Premiere Pro",
+      "After Effects",
+      "DaVinci Resolve"
+    ],
+    "description": "A 2.39:1 letterboxed travel film with a teal-orange grade, light leaks, slow push-ins and elegant serif titles, cut to cinematic strings and piano.",
+    "thumbnail": "media/templates/cinematic-travel-film/thumb.jpg",
+    "preview": "media/templates/cinematic-travel-film/preview.mp4",
+    "full": "media/templates/cinematic-travel-film/full.mp4",
+    "link": "",
+    "featured": true
+  },
+  {
+    "id": "tiktok-night-city",
+    "title": "TikTok / Reels – Night City Hype",
+    "category": "Social",
+    "client": "Spec / Template",
+    "role": "Edit · Color · Motion · Sound",
+    "year": "2026",
+    "duration": "0:15",
+    "tools": [
+      "Premiere Pro",
+      "After Effects",
+      "DaVinci Resolve"
+    ],
+    "description": "Beat-synced cuts, zoom punches, whip, glitch and flash transitions with a POV hook and typewriter captions, built for retention on TikTok and Reels.",
+    "thumbnail": "media/templates/tiktok-night-city/thumb.jpg",
+    "preview": "media/templates/tiktok-night-city/preview.mp4",
+    "full": "media/templates/tiktok-night-city/full.mp4",
+    "link": "",
+    "featured": true
+  },
+  {
+    "id": "instagram-coffee-ad",
+    "title": "Instagram Product Ad – Coffee",
+    "category": "Ads",
+    "client": "Spec / Template",
+    "role": "Edit · Color · Motion · Sound",
+    "year": "2026",
+    "duration": "0:17",
+    "tools": [
+      "Premiere Pro",
+      "After Effects",
+      "DaVinci Resolve"
+    ],
+    "description": "A warm, step-by-step product story with a discount badge and an animated call-to-action button, ready for any café or product brand.",
+    "thumbnail": "media/templates/instagram-coffee-ad/thumb.jpg",
+    "preview": "media/templates/instagram-coffee-ad/preview.mp4",
+    "full": "media/templates/instagram-coffee-ad/full.mp4",
+    "link": "",
+    "featured": true
+  },
+  {
+    "id": "wedding-highlight-film",
+    "title": "Wedding Highlight Film",
+    "category": "Cinematic",
+    "client": "Spec / Template",
+    "role": "Edit · Color · Motion · Sound",
+    "year": "2026",
+    "duration": "0:21",
+    "tools": [
+      "Premiere Pro",
+      "After Effects",
+      "DaVinci Resolve"
+    ],
+    "description": "A romantic highlight film with a soft film grade, light leaks, slow motion and script-style names.",
+    "thumbnail": "media/templates/wedding-highlight-film/thumb.jpg",
+    "preview": "media/templates/wedding-highlight-film/preview.mp4",
+    "full": "media/templates/wedding-highlight-film/full.mp4",
+    "link": "",
+    "featured": true
+  },
+  {
+    "id": "automotive-cinematic-trailer",
+    "title": "Automotive Cinematic Trailer",
+    "category": "Cinematic",
+    "client": "Spec / Template",
+    "role": "Edit · Color · Motion · Sound",
+    "year": "2026",
+    "duration": "0:20",
+    "tools": [
+      "Premiere Pro",
+      "After Effects",
+      "DaVinci Resolve"
+    ],
+    "description": "A dark, letterboxed automotive trailer with impacts, braams and trailer-style title cards.",
+    "thumbnail": "media/templates/automotive-cinematic-trailer/thumb.jpg",
+    "preview": "media/templates/automotive-cinematic-trailer/preview.mp4",
+    "full": "media/templates/automotive-cinematic-trailer/full.mp4",
+    "link": "",
+    "featured": true
+  }
+]

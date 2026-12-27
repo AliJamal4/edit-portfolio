@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="g" cx="70%" cy="40%" r="70%"><stop offset="0" stop-color="#ff3b2f" stop-opacity=".55"/><stop offset="1" stop-color="#0a0a0b" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0a0a0b"/>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <g fill="none" stroke="#f2f0eb" stroke-opacity=".5" stroke-width="2">
+    <path d="M60 100V60h40M1100 60h40v40M60 530v40h40M1100 570h40v-40"/>
+  </g>
+  <text x="80" y="110" fill="#ff3b2f" font-family="monospace" font-size="22" letter-spacing="4">● REC  00:00:03:17</text>
+  <text x="80" y="330" fill="#f2f0eb" font-family="Arial Black, sans-serif" font-size="120" font-weight="900">VIDEO EDITOR</text>
+  <text x="80" y="420" fill="#8d8b86" font-family="Arial, sans-serif" font-size="36">Edits · Color grading · Motion · Templates</text>
+  <g transform="translate(80 480)">
+    <rect width="300" height="22" rx="4" fill="#3d6bff"/><rect x="306" width="200" height="22" rx="4" fill="#3d6bff"/><rect x="512" width="420" height="22" rx="4" fill="#3d6bff"/>
+    <rect y="-30" x="120" width="160" height="22" rx="4" fill="#a35bff"/><rect y="-30" x="640" width="180" height="22" rx="4" fill="#ff3b8b"/>
+    <rect x="460" y="-44" width="2" height="80" fill="#ff3b2f"/>
+  </g>
+</svg>
