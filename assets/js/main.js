@@ -414,12 +414,33 @@
 
     modalVideo.poster = item.thumbnail || "";
     modalVideo.src = item.full || item.preview;
+    renderFormats(item);
     modal.hidden = false;
     document.body.classList.add("modal-open");
     lenis?.stop();
     modalVideo.play().catch(() => {});
     $(".modal__close").focus();
     if (hasGSAP && !reduceMotion) gsap.fromTo(".modal__panel", { y: 40, opacity: 0, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" });
+  }
+
+  // Size switcher (16:9 / 9:16 / 1:1 / 4:5) for items that list several renders in `formats`
+  function renderFormats(item) {
+    const box = $("#modal-formats");
+    const list = Array.isArray(item.formats) ? item.formats.filter((f) => f && f.src) : [];
+    box.hidden = list.length < 2;
+    if (box.hidden) { box.innerHTML = ""; return; }
+    const current = item.full || item.preview;
+    box.innerHTML = `<span class="modal__formats-label">Size</span>` + list.map((f) => `
+      <button type="button" role="radio" data-src="${esc(f.src)}" aria-checked="${f.src === current}">${esc(f.label)}</button>`).join("") +
+      `<a class="modal__download" href="${esc(current)}" download>⬇ Download</a>`;
+    $$("button", box).forEach((btn) => btn.addEventListener("click", () => {
+      $$("button", box).forEach((b) => b.setAttribute("aria-checked", String(b === btn)));
+      const t = modalVideo.currentTime;
+      modalVideo.src = btn.dataset.src;
+      modalVideo.addEventListener("loadedmetadata", () => { modalVideo.currentTime = Math.min(t, modalVideo.duration || t); }, { once: true });
+      modalVideo.play().catch(() => {});
+      $(".modal__download", box).href = btn.dataset.src;
+    }));
   }
 
   function closeModal() {
@@ -569,7 +590,10 @@
     if (site.showreel?.video) {
       const v = $("#reel-video");
       v.poster = site.showreel.poster || v.poster;
-      $("source", v).src = site.showreel.video;
+      // Phones held upright get the 9:16 showreel instead of a small letterboxed 16:9 one
+      const vertical = site.showreel.vertical && matchMedia("(max-width: 760px) and (orientation: portrait)").matches;
+      $("source", v).src = vertical ? site.showreel.vertical : site.showreel.video;
+      v.closest(".reel__wrap")?.classList.toggle("reel__wrap--vertical", !!vertical);
       v.load();
     }
     if (Array.isArray(site.socials) && site.socials.length) {

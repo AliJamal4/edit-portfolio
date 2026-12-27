@@ -120,6 +120,21 @@ You can also edit `data/templates.json` and `data/projects.json` by hand. Any `t
 
 The sample entries use **original demo clips** in `media/demo/`, generated with FFmpeg (fractals, light leaks, cellular automata), so there's no third-party footage and no broken links. Regenerate them with `python scripts/build_showcase.py demo --force`, and replace them with your own work before you launch.
 
+## 🎞️ Videos on this site
+
+Every video lives in `media/`, and the paths are set in `data/*.json`:
+
+| file | used for |
+|---|---|
+| `media/showreel/showreel.mp4` / `showreel-vertical.mp4` | Showreel section (the 9:16 version plays on phones held upright) |
+| `media/templates/<id>/thumb.jpg` | Card image |
+| `media/templates/<id>/preview.mp4` | 8-second muted hover preview |
+| `media/templates/<id>/full.mp4` | 16:9 video in the pop-up player |
+| `media/templates/<id>/vertical.mp4`, `square.mp4`, `portrait.mp4` | 9:16, 1:1 and 4:5 versions, picked with the **Size** buttons in the pop-up (each has a download link) |
+| `media/grading/before.jpg` + `after.jpg` | Before/after colour-grading slider |
+
+The `formats` list on each entry in `templates.json` / `projects.json` controls which sizes the pop-up offers.
+
 ## 3️⃣ Publish on GitHub Pages
 
 ```bash

@@ -6,7 +6,8 @@
   "formspreeId": "",
   "showreel": {
     "video": "media/showreel/showreel.mp4",
-    "poster": "media/showreel/showreel.jpg"
+    "poster": "media/showreel/showreel.jpg",
+    "vertical": "media/showreel/showreel-vertical.mp4"
   },
   "socials": [
     {

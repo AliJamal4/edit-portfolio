@@ -24,7 +24,25 @@
     "thumbnail": "media/templates/cinematic-travel-film/thumb.jpg",
     "preview": "media/templates/cinematic-travel-film/preview.mp4",
     "full": "media/templates/cinematic-travel-film/full.mp4",
-    "download": ""
+    "download": "",
+    "formats": [
+      {
+        "label": "16:9",
+        "src": "media/templates/cinematic-travel-film/full.mp4"
+      },
+      {
+        "label": "9:16",
+        "src": "media/templates/cinematic-travel-film/vertical.mp4"
+      },
+      {
+        "label": "1:1",
+        "src": "media/templates/cinematic-travel-film/square.mp4"
+      },
+      {
+        "label": "4:5",
+        "src": "media/templates/cinematic-travel-film/portrait.mp4"
+      }
+    ]
   },
   {
     "id": "tiktok-night-city",
@@ -51,7 +69,25 @@
     "thumbnail": "media/templates/tiktok-night-city/thumb.jpg",
     "preview": "media/templates/tiktok-night-city/preview.mp4",
     "full": "media/templates/tiktok-night-city/full.mp4",
-    "download": ""
+    "download": "",
+    "formats": [
+      {
+        "label": "16:9",
+        "src": "media/templates/tiktok-night-city/full.mp4"
+      },
+      {
+        "label": "9:16",
+        "src": "media/templates/tiktok-night-city/vertical.mp4"
+      },
+      {
+        "label": "1:1",
+        "src": "media/templates/tiktok-night-city/square.mp4"
+      },
+      {
+        "label": "4:5",
+        "src": "media/templates/tiktok-night-city/portrait.mp4"
+      }
+    ]
   },
   {
     "id": "instagram-coffee-ad",
@@ -78,7 +114,25 @@
     "thumbnail": "media/templates/instagram-coffee-ad/thumb.jpg",
     "preview": "media/templates/instagram-coffee-ad/preview.mp4",
     "full": "media/templates/instagram-coffee-ad/full.mp4",
-    "download": ""
+    "download": "",
+    "formats": [
+      {
+        "label": "16:9",
+        "src": "media/templates/instagram-coffee-ad/full.mp4"
+      },
+      {
+        "label": "9:16",
+        "src": "media/templates/instagram-coffee-ad/vertical.mp4"
+      },
+      {
+        "label": "1:1",
+        "src": "media/templates/instagram-coffee-ad/square.mp4"
+      },
+      {
+        "label": "4:5",
+        "src": "media/templates/instagram-coffee-ad/portrait.mp4"
+      }
+    ]
   },
   {
     "id": "youtube-vlog-intro",
@@ -105,7 +159,25 @@
     "thumbnail": "media/templates/youtube-vlog-intro/thumb.jpg",
     "preview": "media/templates/youtube-vlog-intro/preview.mp4",
     "full": "media/templates/youtube-vlog-intro/full.mp4",
-    "download": ""
+    "download": "",
+    "formats": [
+      {
+        "label": "16:9",
+        "src": "media/templates/youtube-vlog-intro/full.mp4"
+      },
+      {
+        "label": "9:16",
+        "src": "media/templates/youtube-vlog-intro/vertical.mp4"
+      },
+      {
+        "label": "1:1",
+        "src": "media/templates/youtube-vlog-intro/square.mp4"
+      },
+      {
+        "label": "4:5",
+        "src": "media/templates/youtube-vlog-intro/portrait.mp4"
+      }
+    ]
   },
   {
     "id": "real-estate-luxury-promo",
@@ -131,7 +203,25 @@
     "thumbnail": "media/templates/real-estate-luxury-promo/thumb.jpg",
     "preview": "media/templates/real-estate-luxury-promo/preview.mp4",
     "full": "media/templates/real-estate-luxury-promo/full.mp4",
-    "download": ""
+    "download": "",
+    "formats": [
+      {
+        "label": "16:9",
+        "src": "media/templates/real-estate-luxury-promo/full.mp4"
+      },
+      {
+        "label": "9:16",
+        "src": "media/templates/real-estate-luxury-promo/vertical.mp4"
+      },
+      {
+        "label": "1:1",
+        "src": "media/templates/real-estate-luxury-promo/square.mp4"
+      },
+      {
+        "label": "4:5",
+        "src": "media/templates/real-estate-luxury-promo/portrait.mp4"
+      }
+    ]
   },
   {
     "id": "fitness-gym-promo",
@@ -158,7 +248,25 @@
     "thumbnail": "media/templates/fitness-gym-promo/thumb.jpg",
     "preview": "media/templates/fitness-gym-promo/preview.mp4",
     "full": "media/templates/fitness-gym-promo/full.mp4",
-    "download": ""
+    "download": "",
+    "formats": [
+      {
+        "label": "16:9",
+        "src": "media/templates/fitness-gym-promo/full.mp4"
+      },
+      {
+        "label": "9:16",
+        "src": "media/templates/fitness-gym-promo/vertical.mp4"
+      },
+      {
+        "label": "1:1",
+        "src": "media/templates/fitness-gym-promo/square.mp4"
+      },
+      {
+        "label": "4:5",
+        "src": "media/templates/fitness-gym-promo/portrait.mp4"
+      }
+    ]
   },
   {
     "id": "fashion-beauty-ad",
@@ -184,7 +292,25 @@
     "thumbnail": "media/templates/fashion-beauty-ad/thumb.jpg",
     "preview": "media/templates/fashion-beauty-ad/preview.mp4",
     "full": "media/templates/fashion-beauty-ad/full.mp4",
-    "download": ""
+    "download": "",
+    "formats": [
+      {
+        "label": "16:9",
+        "src": "media/templates/fashion-beauty-ad/full.mp4"
+      },
+      {
+        "label": "9:16",
+        "src": "media/templates/fashion-beauty-ad/vertical.mp4"
+      },
+      {
+        "label": "1:1",
+        "src": "media/templates/fashion-beauty-ad/square.mp4"
+      },
+      {
+        "label": "4:5",
+        "src": "media/templates/fashion-beauty-ad/portrait.mp4"
+      }
+    ]
   },
   {
     "id": "wedding-highlight-film",
@@ -210,7 +336,25 @@
     "thumbnail": "media/templates/wedding-highlight-film/thumb.jpg",
     "preview": "media/templates/wedding-highlight-film/preview.mp4",
     "full": "media/templates/wedding-highlight-film/full.mp4",
-    "download": ""
+    "download": "",
+    "formats": [
+      {
+        "label": "16:9",
+        "src": "media/templates/wedding-highlight-film/full.mp4"
+      },
+      {
+        "label": "9:16",
+        "src": "media/templates/wedding-highlight-film/vertical.mp4"
+      },
+      {
+        "label": "1:1",
+        "src": "media/templates/wedding-highlight-film/square.mp4"
+      },
+      {
+        "label": "4:5",
+        "src": "media/templates/wedding-highlight-film/portrait.mp4"
+      }
+    ]
   },
   {
     "id": "corporate-brand-promo",
@@ -236,7 +380,25 @@
     "thumbnail": "media/templates/corporate-brand-promo/thumb.jpg",
     "preview": "media/templates/corporate-brand-promo/preview.mp4",
     "full": "media/templates/corporate-brand-promo/full.mp4",
-    "download": ""
+    "download": "",
+    "formats": [
+      {
+        "label": "16:9",
+        "src": "media/templates/corporate-brand-promo/full.mp4"
+      },
+      {
+        "label": "9:16",
+        "src": "media/templates/corporate-brand-promo/vertical.mp4"
+      },
+      {
+        "label": "1:1",
+        "src": "media/templates/corporate-brand-promo/square.mp4"
+      },
+      {
+        "label": "4:5",
+        "src": "media/templates/corporate-brand-promo/portrait.mp4"
+      }
+    ]
   },
   {
     "id": "automotive-cinematic-trailer",
@@ -262,6 +424,24 @@
     "thumbnail": "media/templates/automotive-cinematic-trailer/thumb.jpg",
     "preview": "media/templates/automotive-cinematic-trailer/preview.mp4",
     "full": "media/templates/automotive-cinematic-trailer/full.mp4",
-    "download": ""
+    "download": "",
+    "formats": [
+      {
+        "label": "16:9",
+        "src": "media/templates/automotive-cinematic-trailer/full.mp4"
+      },
+      {
+        "label": "9:16",
+        "src": "media/templates/automotive-cinematic-trailer/vertical.mp4"
+      },
+      {
+        "label": "1:1",
+        "src": "media/templates/automotive-cinematic-trailer/square.mp4"
+      },
+      {
+        "label": "4:5",
+        "src": "media/templates/automotive-cinematic-trailer/portrait.mp4"
+      }
+    ]
   }
 ]
