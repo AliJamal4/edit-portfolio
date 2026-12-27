@@ -355,6 +355,7 @@ section { position: relative; }
 .contact { padding: clamp(100px, 14vw, 200px) var(--gutter); }
 .contact__inner { max-width: 1000px; }
 .contact__title { font: 800 clamp(40px, 7vw, 104px)/1 var(--font-display); letter-spacing: -.03em; margin-bottom: 56px; }
+.contact__email { display: inline-block; margin: -28px 0 44px; font: 600 clamp(18px, 2.4vw, 26px) var(--font-mono); color: var(--accent-2); border-bottom: 1px solid currentColor; overflow-wrap: anywhere; }
 .contact__form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .field { position: relative; }
 .field--full { grid-column: 1 / -1; }

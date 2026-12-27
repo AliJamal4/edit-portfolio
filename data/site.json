@@ -1,8 +1,7 @@
 {
-  "name": "Your Name",
-  "brand": "YOURNAME",
+  "name": "◉ ع | ALI◉",
   "role": "Video Editor & Motion Designer",
-  "email": "you@example.com",
+  "email": "edits.ali4717@gmail.com",
   "availability": "Available for freelance work",
   "formspreeId": "",
   "showreel": {
@@ -34,8 +33,9 @@
   "location": "Remote / Worldwide",
   "portrait": "",
   "grading": {
-    "image": "media/demo/grading-sunset.jpg",
-    "before": "",
-    "after": ""
-  }
+    "image": "media/grading/after.jpg",
+    "before": "media/grading/before.jpg",
+    "after": "media/grading/after.jpg"
+  },
+  "initials": "ع"
 }

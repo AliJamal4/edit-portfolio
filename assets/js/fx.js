@@ -207,7 +207,7 @@
   /* --------------------------------------------------------------- about */
   function initAbout(P, animate) {
     const name = P.site.name || "Your Name";
-    $("#about-initials").textContent = name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+    $("#about-initials").textContent = P.site.initials || name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
     if (P.site.portrait) {
       const img = $("#about-photo");
       img.src = P.site.portrait;
